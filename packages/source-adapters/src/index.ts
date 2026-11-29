@@ -4,6 +4,8 @@ export * from "./generic/index.js";
 export * from "./arxiv/index.js";
 export * from "./nvd/index.js";
 export * from "./rss/index.js";
+export * from "./ietf/index.js";
+export * from "./w3c/index.js";
 
 import { ISourceAdapter } from "./core/source-adapter.js";
 import { GitHubSourceAdapter } from "./github/index.js";
@@ -11,6 +13,8 @@ import { GenericWebAdapter } from "./generic/index.js";
 import { ArxivSourceAdapter } from "./arxiv/index.js";
 import { NvdAdvisorySourceAdapter } from "./nvd/index.js";
 import { RssFeedAdapter } from "./rss/index.js";
+import { IetfRfcSourceAdapter } from "./ietf/index.js";
+import { W3cStandardsSourceAdapter } from "./w3c/index.js";
 
 export class SourceAdapterRegistry {
   private adapters = new Map<string, ISourceAdapter>();
@@ -21,6 +25,8 @@ export class SourceAdapterRegistry {
     this.register(new ArxivSourceAdapter());
     this.register(new NvdAdvisorySourceAdapter());
     this.register(new RssFeedAdapter());
+    this.register(new IetfRfcSourceAdapter());
+    this.register(new W3cStandardsSourceAdapter());
   }
 
   register(adapter: ISourceAdapter) {
