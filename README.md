@@ -29,6 +29,10 @@
 
 <br/>
 
+**[ 🌐 Executive Console (Port 3000) ](http://localhost:3000)** &nbsp;•&nbsp; **[ 📚 OpenAPI 3.0 Docs (Port 4000) ](http://localhost:4000/docs)** &nbsp;•&nbsp; **[ 📊 Prometheus OpenMetrics ](http://localhost:4000/api/v1/metrics)** &nbsp;•&nbsp; **[ 🛡️ 10 Architecture ADRs ](#-15-architecture-decision-records-adrs)** &nbsp;•&nbsp; **[ 🤖 28-Agent Cluster Fleet ](#-5-the-28-agent-autonomous-cluster-fleet)**
+
+<br/>
+
 *Derived from the foundational **Kenora Architecture & Vision Whitepaper v3.0** (July 2026).*
 
 </div>
@@ -792,18 +796,20 @@ flowchart LR
 
 ## 📑 15. Architecture Decision Records (ADRs)
 
-All architectural decisions are documented under [`docs/adr/`](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr):
+All core architectural decisions are formalized under [`docs/adr/`](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr) following standard RFC format:
 
-* [ADR-0001: Initial Architecture & Monorepo Topology](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0001-initial-architecture.md)
-* [ADR-0002: Identity & Multi-Tenant Authentication Boundary](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0002-identity-authentication.md)
-* [ADR-0003: Living Professional Knowledge Graph (LPKG)](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0003-living-professional-knowledge-graph.md)
-* [ADR-0004: Multi-Source Verification Framework (MSVF)](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0004-multi-source-verification-framework.md)
-* [ADR-0005: 28-Agent Cluster Fleet & Tri-Tier Memory](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0005-28-agent-cluster-mesh.md)
-* [ADR-0006: Cryptographic Audit Ledger & Secret Redaction](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0006-cryptographic-audit-ledger.md)
-* [ADR-0007: AI Safety, Prompt Injection Defense & Ingestion Quarantine](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0007-ai-safety-prompt-injection-defense.md)
-* [ADR-0008: Cryptographic Merkle Tree Inclusion Proofs for Audit Compliance](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0008-merkle-tree-inclusion-proofs.md)
-* [ADR-0009: High-Throughput Thread-Safe LRU Caching & SingleFlight Request Coalescing](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0009-lru-caching-and-single-flight-coalescing.md)
-* [ADR-0010: LPKG Blast Radius BFS Traversal & Directed Acyclic Graph (DAG) Invariant Enforcement](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0010-lpkg-blast-radius-and-dag-cycle-invariants.md)
+| ADR ID | Title & Topic | Decision Rationale & Architectural Invariant | Status | Impacted Monorepo Packages |
+| :---: | :--- | :--- | :---: | :--- |
+| [**ADR-0001**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0001-initial-architecture.md) | Initial Architecture & Monorepo Topology | Turborepo monorepo with pnpm workspaces, NestJS API, Next.js Web | **Accepted** | Entire Monorepo |
+| [**ADR-0002**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0002-identity-authentication.md) | Multi-Tenant Identity & Auth Boundary | Session bearer tokens with `node:async_hooks` AsyncLocalStorage | **Accepted** | `apps/api`, `@kenora/security` |
+| [**ADR-0003**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0003-living-professional-knowledge-graph.md) | Living Professional Knowledge Graph | Temporal entity intervals, non-destructive supersession lineages | **Accepted** | `@kenora/knowledge`, `apps/api` |
+| [**ADR-0004**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0004-multi-source-verification-framework.md) | Multi-Source Verification Framework | Bayesian evidence updating, deterministic 3-step precedence policy | **Accepted** | `@kenora/verification`, `apps/api` |
+| [**ADR-0005**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0005-28-agent-cluster-mesh.md) | 28-Agent Cluster Fleet Topology | 5 specialized clusters, tri-tier memory, typed NATS event mesh | **Accepted** | `@kenora/agents`, `@kenora/memory` |
+| [**ADR-0006**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0006-cryptographic-audit-ledger.md) | Cryptographic Audit Ledger & Redactor | SHA-256 block hash-chaining, automated PII/Secret scrubbing | **Accepted** | `@kenora/security`, `apps/api` |
+| [**ADR-0007**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0007-ai-safety-prompt-injection-defense.md) | AI Safety & Adversarial Injection Defense | PromptShield jailbreak detection, XSS stripping, DLQ quarantine | **Accepted** | `@kenora/security`, `apps/workers` |
+| [**ADR-0008**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0008-merkle-tree-inclusion-proofs.md) | Cryptographic Merkle Inclusion Proofs | Logarithmic $O(\log N)$ audit proofs for SOC 2 / ISO 27001 | **Accepted** | `@kenora/security`, `apps/web` |
+| [**ADR-0009**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0009-lru-caching-and-single-flight-coalescing.md) | LRU Caching & SingleFlight Coalescing | $O(1)$ LRU with TTL, stampede deduplication, percentile SLA | **Accepted** | `@kenora/observability`, `apps/api` |
+| [**ADR-0010**](file:///c:/Users/kenenisa/Desktop/about%20kenenisa/My%20pojects/Kenora/docs/adr/ADR-0010-lpkg-blast-radius-and-dag-cycle-invariants.md) | LPKG Blast Radius & DAG Invariants | Multi-hop BFS blast radius, $O(V+E)$ DFS cycle-free DAG audit | **Accepted** | `@kenora/knowledge`, `apps/web` |
 
 ---
 
